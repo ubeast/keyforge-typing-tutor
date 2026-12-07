@@ -1,6 +1,6 @@
 # Handoff: keyforge-typing-tutor
 
-_Last updated: 2026-12-06 (end of session)._ Rewritten at the end of each session; history is in `CHANGELOG.md` and git._
+_Last updated: 2026-12-06 (end of session). Rewritten at the end of each session; history is in `CHANGELOG.md` and git._
 
 ## Where things stand
 - The game is `index.html` plus `src/` (`styles.css`, `config.js`, `data.js`, `app.js`), split from one file on 2026-12-06 at the user's request. Settings live in `src/config.js`. Modes: Campaign (7 stages), Timed Sprint, Weak-Key Drill, Custom Text. English only.
@@ -14,7 +14,7 @@ _Last updated: 2026-12-06 (end of session)._ Rewritten at the end of each sessio
 
 ## Known limits
 - English only. The finger guide and keyboard are a US layout.
-- Not checked by eye: Timed Sprint, Weak-Key Drill, sound, phone screens, other browsers.
+- Timed Sprint, Weak-Key Drill and Custom Text screens were seen; nobody has typed a full run in them. Sound, phone screens and other browsers not checked.
 
 ## Next steps (in order)
 1. The user's call: add a gentler beginner mode? Publish the demo video?
