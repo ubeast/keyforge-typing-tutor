@@ -12,6 +12,11 @@
   &nbsp;·&nbsp; free &nbsp;·&nbsp; no install &nbsp;·&nbsp; no account &nbsp;·&nbsp; nothing leaves your computer
 </p>
 
+<p align="center">
+  <b>Want it on your own computer?</b> Open the game and click <b>↓ Download</b>.
+  You get one file, <code>keyforge.html</code>: double-click it to play, even without internet.
+</p>
+
 KeyForge turns learning to type into a game. You type real text while the screen shows your speed,
 accuracy and a combo streak, and a colour-coded keyboard shows which finger presses each key. Earn XP,
 climb ranks, hit your daily goal and unlock badges. After every run, a per-key heatmap shows which
