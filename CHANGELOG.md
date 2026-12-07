@@ -10,7 +10,7 @@ its version (standard §1, "App versions"). Never rewrite old entries.
 - **Download button** on the online game, at the user's request: players get a single `keyforge.html` instead of a ZIP of several files (the user's concern was that would confuse people). The player's browser builds it on click (`src/download.js`), so there is no build step or second copy to keep current. The button is hidden when the game is opened from disk and left out of the download. Below 1180 px wide it shows only the icon, so the header stays on one line. 10 tests pass; clicked in headless Chrome against a stand-in web address, and the saved file opened from disk and accepted typing.
 - **Download button made noticeable** (the user found it too easy to overlook): solid blue-purple, with the word showing at every width (replaces the icon-only rule above). The header is tightened below 1180 px to stay on one line at the user's window width (about 1090 px); at 1024 px and narrower it takes two lines.
 - README: a note near the top that the game can be downloaded and run on the player's own computer, at the user's request.
-- **Demo video published** as GitHub release `v1.0.0`, at the user's request.
+- Demo video published as GitHub release `v1.0.0`, then the release and tag **deleted** the same day at the user's request: it only downloaded and didn't play in the browser.
 
 ## 2026-12-06
 - **Started** as a typing tutor project; the game is KeyForge, a single-file browser game.
