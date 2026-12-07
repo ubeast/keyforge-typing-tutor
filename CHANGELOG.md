@@ -11,6 +11,7 @@ its version (standard §1, "App versions"). Never rewrite old entries.
 - **Download button made noticeable** (the user found it too easy to overlook): solid blue-purple, with the word showing at every width (replaces the icon-only rule above). The header is tightened below 1180 px to stay on one line at the user's window width (about 1090 px); at 1024 px and narrower it takes two lines.
 - README: a note near the top that the game can be downloaded and run on the player's own computer, at the user's request.
 - Demo video published as GitHub release `v1.0.0`, then the release and tag **deleted** the same day at the user's request: it only downloaded and didn't play in the browser.
+- **Project marked done** and `main` on GitHub locked read-only, at the user's request.
 
 ## 2026-12-06
 - **Started** as a typing tutor project; the game is KeyForge, a single-file browser game.
