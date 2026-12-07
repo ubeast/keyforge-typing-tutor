@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KeyForge Typing Tutor</title>
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+
+  <!-- ======================================================================
+       HEADER & PLAYER PROGRESSION HUD
+       ====================================================================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">KF</div>
+        <div>
+          <span class="brand-title">KeyForge Typing Tutor</span>
+          <span class="brand-sub">Touch Typing Mastery</span>
+        </div>
+      </div>
+
+      <div class="player-hud">
+        <!-- Player Level & XP -->
+        <div class="level-card">
+          <span class="level-badge" id="hud-level">LVL 1</span>
+          <div class="level-details">
+            <div class="level-rank-row">
+              <span id="hud-rank">Novice Typist</span>
+              <span id="hud-xp-text" style="color: var(--text-secondary);">0 / 250 XP</span>
+            </div>
+            <div class="xp-bar-bg">
+              <div class="xp-bar-fill" id="hud-xp-bar"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Daily Goal Progress -->
+        <div class="daily-card">
+          <div class="daily-label">
+            <span>Daily Goal</span>
+            <span id="hud-daily-text" style="font-weight:700; color:var(--text-primary);">0 / 1500</span>
+          </div>
+          <div class="xp-bar-bg">
+            <div class="daily-bar-fill" id="hud-daily-bar"></div>
+          </div>
+        </div>
+
+        <!-- Utility Buttons -->
+        <div class="header-actions">
+          <button class="icon-btn active" id="btn-sound" title="Toggle mechanical keystroke sound effects">
+            <span id="sound-icon">🔊</span> <span>Sound</span>
+          </button>
+          <button class="icon-btn active" id="btn-legend" title="Toggle finger color guide legend">
+            <span>🖐️</span> <span>Finger Guide</span>
+          </button>
+          <button class="icon-btn" id="btn-badges" title="View unlockable achievements">
+            <span>🏆</span> <span id="badge-count">0/8</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       MAIN APPLICATION WORKSPACE
+       ====================================================================== -->
+  <main class="main-container">
+
+    <!-- Mode & Exercise Controls -->
+    <section class="mode-toolbar" aria-label="Practice Modes">
+      <div class="mode-tabs" role="tablist">
+        <button class="mode-tab active" data-mode="campaign">🎯 Campaign</button>
+        <button class="mode-tab" data-mode="timed">⏱️ Timed Sprint</button>
+        <button class="mode-tab" data-mode="weak">🧠 Weak-Key Drill</button>
+        <button class="mode-tab" data-mode="custom">✍️ Custom Text</button>
+      </div>
+
+      <div class="sub-controls" id="sub-controls">
+        <!-- Populated dynamically based on mode -->
+      </div>
+    </section>
+
+    <!-- Campaign Ladder Strip (visible in Campaign mode) -->
+    <section class="campaign-strip" id="campaign-strip" aria-label="Campaign Stages"></section>
+
+    <!-- Live Telemetry HUD -->
+    <section class="telemetry-grid" aria-label="Live Performance Metrics">
+      <div class="telemetry-card">
+        <span class="tele-label">Net WPM</span>
+        <span class="tele-value" id="stat-wpm" style="color: var(--accent-primary);">0</span>
+        <span class="tele-sub" id="stat-raw">Raw: 0 WPM</span>
+      </div>
+
+      <div class="telemetry-card">
+        <span class="tele-label">Accuracy</span>
+        <span class="tele-value" id="stat-acc" style="color: var(--success);">100%</span>
+        <span class="tele-sub" id="stat-errors">0 errors</span>
+      </div>
+
+      <div class="telemetry-card">
+        <span class="tele-label" id="timer-label">Elapsed</span>
+        <span class="tele-value" id="stat-time">00:00</span>
+        <span class="tele-sub" id="stat-progress">0% complete</span>
+      </div>
+
+      <div class="telemetry-card combo-card" style="grid-column: span 2;">
+        <div class="combo-header">
+          <span class="tele-label">Combo Streak</span>
+          <span class="multiplier-pill" id="stat-mult">1.0x XP</span>
+        </div>
+        <div style="display:flex; align-items:baseline; justify-content:space-between;">
+          <span class="tele-value" id="stat-streak">0</span>
+          <span class="tele-sub" id="stat-next-milestone">Next milestone: 10x</span>
+        </div>
+        <div class="heat-track">
+          <div class="heat-fill" id="stat-heat-bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Typing Prompt Arena -->
+    <section class="typing-arena focused" id="typing-arena">
+      <div class="arena-topbar">
+        <div class="lesson-badge">
+          <span id="arena-stage-tag" style="color: var(--accent-primary);">Stage 1</span>
+          <span>•</span>
+          <span id="arena-lesson-title">Home Row Foundation</span>
+        </div>
+
+        <div class="finger-cue" id="finger-cue">
+          <span class="finger-dot" id="cue-dot" style="background: var(--f-lindex);"></span>
+          <span id="cue-text">Next: Left Index → F</span>
+        </div>
+      </div>
+
+      <div class="prompt-viewport" id="prompt-viewport" tabindex="0" aria-label="Typing text prompt"></div>
+
+      <div class="arena-footer">
+        <span>Start typing directly • <kbd style="background:var(--bg-elevated); padding:2px 6px; border-radius:4px;">Esc</kbd> restarts this text • progress saves after each finished run, so you can close the tab any time</span>
+        <div style="display:flex; gap:0.5rem;">
+          <button class="icon-btn" id="btn-restart" title="Start this same text again from the beginning (nothing is saved for an unfinished run)">↻ Restart this text</button>
+          <button class="icon-btn" id="btn-new-prompt" title="Switch to a different text">⚡ Next text</button>
+        </div>
+      </div>
+
+      <!-- Click-to-focus overlay if user clicks outside -->
+      <div class="focus-overlay" id="focus-overlay">
+        <span class="focus-pill">Click here or press any key to begin</span>
+        <span style="font-size:0.78rem; color:var(--text-secondary);">Rest your fingers on the home row, then start typing</span>
+      </div>
+
+      <input type="text" id="hidden-input" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" />
+    </section>
+
+    <!-- Interactive On-Screen QWERTY Keyboard -->
+    <section class="keyboard-section" aria-label="Interactive QWERTY Keyboard">
+      <div class="kb-header">
+        <span style="font-size:0.8rem; font-weight:700; color:var(--text-secondary);">FINGER PLACEMENT & LIVE KEYBOARD</span>
+        <div class="finger-legend" id="finger-legend"></div>
+      </div>
+      <div class="keyboard-wrapper" id="keyboard-wrapper"></div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================
+       POST-RUN ANALYTICS MODAL
+       ====================================================================== -->
+  <div class="modal-backdrop" id="summary-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 style="font-size:1.3rem; font-weight:800;" id="sum-title">Session Complete!</h2>
+          <p style="font-size:0.82rem; color:var(--text-secondary);" id="sum-subtitle">Great rhythm — keep building muscle memory.</p>
+        </div>
+      </div>
+
+      <div class="summary-stats">
+        <div class="stat-box">
+          <div class="big" id="sum-wpm">0</div>
+          <div class="lbl">Net WPM</div>
+        </div>
+        <div class="stat-box">
+          <div class="big" id="sum-acc" style="color:var(--success);">100%</div>
+          <div class="lbl">Accuracy</div>
+        </div>
+        <div class="stat-box">
+          <div class="big" id="sum-streak" style="color:var(--warning);">0</div>
+          <div class="lbl">Max Streak</div>
+        </div>
+        <div class="stat-box">
+          <div class="big" id="sum-xp" style="color:var(--accent-secondary);">+0 XP</div>
+          <div class="lbl">XP Earned</div>
+        </div>
+      </div>
+
+      <div id="sum-new-badges" style="display:none; margin-bottom:1rem; padding:0.75rem; border-radius:var(--radius-md); background:rgba(245,158,11,0.12); border:1px solid rgba(245,158,11,0.4);">
+        <div style="font-size:0.78rem; font-weight:800; color:#fbbf24; margin-bottom:0.35rem;">🎉 NEW BADGES UNLOCKED</div>
+        <div id="sum-badges-list" style="display:flex; flex-wrap:wrap; gap:0.5rem;"></div>
+      </div>
+
+      <div class="heatmap-box">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <span style="font-size:0.8rem; font-weight:700;">PER-KEY SPEED & ACCURACY HEATMAP</span>
+          <span style="font-size:0.72rem; color:var(--text-secondary);">✓ Fast · ~ Okay · ⚠ Slow or often missed (weakest keys first)</span>
+        </div>
+        <div class="heatmap-grid" id="sum-heatmap"></div>
+      </div>
+
+      <p style="font-size:0.8rem; color:var(--text-secondary); margin-bottom:0.6rem;">💾 Progress saved in this browser. Press <kbd style="background:var(--bg-elevated); padding:1px 6px; border-radius:4px;">Enter</kbd> for the next lesson.</p>
+      <div style="display:flex; flex-wrap:wrap; justify-content:flex-end; gap:0.6rem;">
+        <button class="secondary-btn" id="sum-btn-weak">🧠 Practice Weak Keys</button>
+        <button class="secondary-btn" id="sum-btn-retry">↻ Retry</button>
+        <button class="primary-btn" id="sum-btn-next">Next Lesson →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       BADGES / ACHIEVEMENTS MODAL
+       ====================================================================== -->
+  <div class="modal-backdrop" id="badges-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 style="font-size:1.25rem; font-weight:800;">Achievements & Milestones</h2>
+          <p style="font-size:0.8rem; color:var(--text-secondary);">Unlocked badges are saved automatically in your browser.</p>
+        </div>
+        <button class="icon-btn" id="close-badges">✕</button>
+      </div>
+      <div class="badges-grid" id="badges-grid"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       CUSTOM TEXT MODAL
+       ====================================================================== -->
+  <div class="modal-backdrop" id="custom-modal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 style="font-size:1.25rem; font-weight:800;">Custom Practice Text</h2>
+          <p style="font-size:0.8rem; color:var(--text-secondary);">Paste any article, book passage, or code snippet to practice.</p>
+        </div>
+        <button class="icon-btn" id="close-custom">✕</button>
+      </div>
+      <textarea class="custom-textarea" id="custom-textarea" placeholder="Paste or type your custom practice passage here..."></textarea>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+        <button class="secondary-btn" id="btn-sample-code">Load Sample JS Code</button>
+        <span style="font-size:0.78rem; color:var(--text-secondary);">Enter adds a new line • <kbd style="background:var(--bg-elevated); padding:1px 6px; border-radius:4px;">Ctrl</kbd>/<kbd style="background:var(--bg-elevated); padding:1px 6px; border-radius:4px;">⌘</kbd> + <kbd style="background:var(--bg-elevated); padding:1px 6px; border-radius:4px;">Enter</kbd> starts</span>
+        <button class="primary-btn" id="btn-start-custom">Start Practice →</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="stage-pop" id="stage-pop" role="tooltip" aria-hidden="true"></div>
+
+  <!-- Toast Stack -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- The game's code, in plain script files (no build step; they work when index.html is opened
+       straight from disk). Order matters: settings, then data, then the logic that uses both. -->
+  <script src="src/config.js"></script>
+  <script src="src/data.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>

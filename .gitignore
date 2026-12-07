@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.env
+data/
+output/
+models/
+dist/
+build/
+.DS_Store
+
+# Scripts that make the README pictures and video: kept on this Mac, not part of the game
+demo/
