@@ -56,11 +56,9 @@ if (typeof document !== "undefined" && location.protocol.startsWith("http")) {
       // Later, not at once: some browsers cancel the save if the address vanishes too soon.
       setTimeout(() => URL.revokeObjectURL(link.href), TOAST_MS);
       label.textContent = "Download";
-      button.classList.remove("failed");
     } catch (error) {
       console.error(error);
       label.textContent = "Failed, try again";
-      button.classList.add("failed");
     }
   });
 }

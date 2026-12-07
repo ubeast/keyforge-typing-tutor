@@ -234,9 +234,26 @@ textarea, input { user-select: text; -webkit-user-select: text; }
 /* .icon-btn sets display, which would otherwise override the hidden attribute. */
 .icon-btn[hidden] { display: none; }
 
-/* Narrower windows: icon only, so the header stays on one line. A failure message still shows. */
+/* Download is solid and bright so players notice it; the other header buttons are quiet toggles. */
+#btn-download {
+  background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+  border-color: transparent;
+  color: #08101c;
+  font-size: 0.88rem;
+  font-weight: 800;
+  white-space: nowrap;
+  box-shadow: 0 4px 14px rgba(56, 189, 248, 0.45);
+}
+#btn-download:hover { filter: brightness(1.12); }
+
+/* Narrower windows: tighten the header so it stays on one line with the word "Download" showing. */
 @media (max-width: 1180px) {
-  #btn-download:not(.failed) .download-label { display: none; }
+  .player-hud { gap: 0.5rem; }
+  .level-card { min-width: 190px; }
+  .daily-card { min-width: 130px; }
+  .brand-title { font-size: 1rem; }
+  .header-actions { gap: 0.35rem; }
+  .header-actions .icon-btn { padding-inline: 0.5rem; }
 }
 
 .icon-btn:hover {
