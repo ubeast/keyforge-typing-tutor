@@ -22,7 +22,7 @@ _Last updated: 2026-12-07 (end of session). Rewritten at the end of each session
 1. Nothing planned.
 
 ## Questions for the user
-- Add a backlog row (the AI never edits the Sheet).
+- None.
 
 ## How to run and test
 Open `index.html`. `node --test tests/`.
