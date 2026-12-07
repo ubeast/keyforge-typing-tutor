@@ -6,6 +6,9 @@
 // unless the saved shape changes in a way old saves can't be read.
 const STORAGE_KEY = "keyforge_save_v1";
 
+// Name of the single file the online "Download" button saves.
+const DOWNLOAD_FILE_NAME = "keyforge.html";
+
 // Enter is ignored this long after the results panel opens, so a key still being held from the
 // lesson doesn't skip the results.
 const SUMMARY_ENTER_DELAY_MS = 400;

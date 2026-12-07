@@ -30,7 +30,8 @@ keys were slow or missed, and the Weak-Key Drill builds practice from exactly th
 
 ## Play it online
 https://ubeast.github.io/keyforge-typing-tutor/ (GitHub Pages, served from `index.html` on `main`).
-Or download this repo and open `index.html` in any browser: no install, no server, no internet.
+To play offline, click **Download** at the top of the online game. You get one file, `keyforge.html`:
+double-click it. No install, no server, no internet. Progress made online does not move to that copy.
 Progress is saved in that browser only (`localStorage`, key `keyforge_save_v1`); nothing is sent anywhere.
 
 ## How it is built
@@ -43,12 +44,14 @@ Plain HTML, CSS and JavaScript, with no build step, no packages and no outside r
 | `src/config.js` | Every setting you might tune: daily goal, XP curve, sprint lengths, combo steps, timings |
 | `src/data.js` | The keyboard, finger zones, campaign stages and lessons, sprint sentences, ranks and badges |
 | `src/app.js` | The game logic |
+| `src/download.js` | The online **Download** button: packs the files above into one `keyforge.html` in the player's browser |
 
 Open `index.html` straight from disk, or serve the folder; both work.
 
 ## Test it
 `node --test tests/` (Node 18+). The tests read `index.html` as text and check its syntax, that it makes
-no network calls, and that its stage, key, badge and rank data are consistent (for example that every
+no network calls (apart from the Download button reading its own site's files), that the single-file
+download is complete, and that its stage, key, badge and rank data are consistent (for example that every
 character in every prompt can actually be typed).
 
 ## Licence

@@ -85,6 +85,18 @@ test('badges and ranks: unique ids, ranks start at level 1 and rise', () => {
   data.RANKS.forEach((r, i) => { if (i) assert.ok(r.minLevel > data.RANKS[i - 1].minLevel); });
 });
 
+test('the Download button builds one self-contained file, without the online-only parts', async () => {
+  const { buildSingleFile } = new Function(`${read('src/download.js')}\n; return { buildSingleFile };`)();
+  const single = await buildSingleFile(html, async (file) => read(file));
+  assert.ok(!/<script[^>]+src=|<link[^>]+stylesheet/.test(single), 'a file is still referenced');
+  assert.ok(!single.includes('btn-download" ') && !single.includes('buildSingleFile'), 'online-only part copied');
+  assert.ok(single.includes(read('src/styles.css')));
+  for (const code of Object.values(SCRIPTS)) assert.ok(single.includes(code), 'a script is missing or altered');
+  const inline = [...single.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+  assert.equal(inline.length, Object.keys(SCRIPTS).length);
+  assert.ok(html.indexOf('src/app.js') < html.indexOf('src/download.js'), 'download.js loads last');
+});
+
 test('the results panel has no second way to repeat a lesson (no close button; Enter = next lesson)', () => {
   assert.ok(!html.includes('id="close-summary"'));
   assert.ok(html.includes('id="sum-btn-next"') && html.includes('id="sum-btn-retry"'));

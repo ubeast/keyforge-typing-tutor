@@ -231,6 +231,14 @@ textarea, input { user-select: text; -webkit-user-select: text; }
   transition: all 0.15s ease;
 }
 
+/* .icon-btn sets display, which would otherwise override the hidden attribute. */
+.icon-btn[hidden] { display: none; }
+
+/* Narrower windows: icon only, so the header stays on one line. A failure message still shows. */
+@media (max-width: 1180px) {
+  #btn-download:not(.failed) .download-label { display: none; }
+}
+
 .icon-btn:hover {
   background: var(--bg-key-hover);
   border-color: var(--border-strong);

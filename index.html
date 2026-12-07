@@ -49,6 +49,9 @@
 
         <!-- Utility Buttons -->
         <div class="header-actions">
+          <button class="icon-btn" id="btn-download" data-online-only hidden aria-label="Download" title="Save the game as one file you can double-click and play offline. Progress made here does not move to that copy.">
+            <span>⬇️</span> <span class="download-label">Download</span>
+          </button>
           <button class="icon-btn active" id="btn-sound" title="Toggle mechanical keystroke sound effects">
             <span id="sound-icon">🔊</span> <span>Sound</span>
           </button>
@@ -265,5 +268,7 @@
   <script src="src/config.js"></script>
   <script src="src/data.js"></script>
   <script src="src/app.js"></script>
+  <!-- Online version only; left out of the downloaded single file. -->
+  <script src="src/download.js" data-online-only></script>
 </body>
 </html>
