@@ -14,14 +14,14 @@ _Last updated: 2026-12-07 (end of session). Rewritten at the end of each session
 - Git: `main` is pushed to `https://github.com/ubeast/keyforge-typing-tutor` (**public**, the user's decision 2026-12-06). Push guard installed; commits carry the GitHub noreply address, not a personal email.
 
 ## Known limits
+- No gentler beginner mode: the user decided against it (2026-12-07).
 - English only. The finger guide and keyboard are a US layout.
 - Timed Sprint, Weak-Key Drill and Custom Text screens were seen; nobody has typed a full run in them. Sound, phone screens and other browsers not checked.
 
 ## Next steps (in order)
-1. The user's call: add a gentler beginner mode? Publish the demo video?
+1. The user's call: publish the demo video?
 
 ## Questions for the user
-- Add a gentler beginner mode for absolute beginners (KeyForge's first lessons may feel like a lot)?
 - Add a backlog row (the AI never edits the Sheet).
 
 ## How to run and test
