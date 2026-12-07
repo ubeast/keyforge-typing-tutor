@@ -11,7 +11,7 @@ _Last updated: 2026-12-07 (end of session). Rewritten at the end of each session
 - Checked in headless Chrome only. **The user's own browser is the real test.** Not checked: Timed Sprint, Weak-Key Drill and sound by eye, phone screens, other browsers, a real person typing a whole stage.
 - Media (2026-12-06; the scripts that make it are in `demo/`, git-ignored, on this Mac only): `docs/media/` has the README clip and six screenshots; the animated social image is `docs/social-preview.gif` (717 KB, same style as the Genie playbook's); the 56-second demo video is `output/demo/keyforge-demo.mp4` (git-ignored, 1.5 MB). About text and ten topics are set on GitHub. The social image was uploaded by the user (2026-12-06). The demo video is **not published**: it was put up as a GitHub release on 2026-12-07 and deleted the same day at the user's request (release files only download, they don't play). Don't offer it as a release again.
 - Live page: https://ubeast.github.io/keyforge-typing-tutor/ (GitHub Pages from `main`, root; checked identical to `index.html`). License: MIT.
-- Git: the game and README are pushed (notes-only commits from 2026-12-07 wait for the next push) to `https://github.com/ubeast/keyforge-typing-tutor` (**public**, the user's decision 2026-12-06). Push guard installed; commits carry the GitHub noreply address, not a personal email.
+- Git: `main` (the only branch, not protected on GitHub as of 2026-12-07) is pushed to `https://github.com/ubeast/keyforge-typing-tutor` (**public**, the user's decision 2026-12-06). Push guard installed; commits carry the GitHub noreply address, not a personal email.
 
 ## Known limits
 - No gentler beginner mode: the user decided against it (2026-12-07).
